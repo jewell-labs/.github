@@ -13,4 +13,3 @@ The work is fullstack and it moves fast. It stays structured. Design rules and d
 ## Repositories
 
 - [mesh](https://github.com/jewell-labs/mesh) — Private network for Jewell Labs machines.
-- [generative-brand](https://github.com/jewell-labs/generative-brand) — Generative brand.
