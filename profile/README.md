@@ -11,13 +11,26 @@ development rules are part of the build.
 
 [jewell-labs.com](https://jewell-labs.com)
 
+## The principle
+
+Every unit of work is three things: a disposable **OS** (unkernel), an **agent**
+(pi, configured by pi-agent) and a **git ref**. The agent has no shell. It reads
+and edits the ref, calls the Jewell Labs toolkit over MCP, and ends every step in
+a commit, so the branch is the state and any agent can pick it up.
+
+Measured, not claimed: a guest boots, runs and is discarded in ~300 ms and cannot
+change the ref it inspects; judging costs an agent 0.03 ms; a real agent finished
+a task on a git ref in 15 s with both shell routes refused. The checks are in
+[evals](https://github.com/jewell-labs/evals) (`node system/run.mjs --live`).
+
 ## How the system is organized
 
-Three active repositories, plus an evaluation layer, working as one loop:
+Four repositories do the work, and an evaluation layer proves it:
 
 | Repo | Role |
 |------|------|
-| **[pi-agent](https://github.com/jewell-labs/pi-agent)** | The Pi agent configuration — extensions, skills, MCP, models, and the decision-hook judging framework. Start here. |
+| **[pi-agent](https://github.com/jewell-labs/pi-agent)** | The agent definition: the shell guard, the decision-hook judging framework, models, and the MCP wiring. Start here. |
+| **[mcp](https://github.com/jewell-labs/mcp)** | The toolkit every agent mounts: files, git, skills, guest_exec. |
 | **[evals](https://github.com/jewell-labs/evals)** | The frozen core eval set and Jev judge. Verifies that agents behave correctly and that models meet our bar. |
 | **[worker](https://github.com/jewell-labs/worker)** | The hosts these agents run on (default: unkernel on the local Apple container). |
 
