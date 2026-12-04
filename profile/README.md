@@ -13,29 +13,19 @@ development rules are part of the build.
 
 ## The principle
 
-Every unit of work is three things: a disposable **OS** (unkernel), an **agent**
-(pi, configured by pi-agent) and a **git ref**. The agent has no shell. It reads
-and edits the ref, calls the Jewell Labs toolkit over MCP, and ends every step in
-a commit, so the branch is the state and any agent can pick it up.
-
-Measured, not claimed. Every extension we add to base pi and unkernel has a table of reasons, each an A/B against a base of plain pi, raw unkernel and a local model, and each backed by a passing eval: **82 claims across 11 extensions**. On base, a shell command, a read of a file outside the work tree, a planted symlink and a credential write all go through; with the guard each is refused. A guest boots, runs and is discarded in 185 ms. Judging never makes an agent wait: agent blocked 0.15 ms + 0.01 ms while 3778 ms of judging ran behind it. The checks are in [evals](https://github.com/jewell-labs/evals) (`node system/run.mjs`).
+Start from a baseline and measure everything against it. The baseline is **base pi,
+connected to a local LLM and to decision models, using only what pi ships**: no
+extension, no package, no MCP server. Anything we add on top has to show what it adds
+over that, in numbers, or it does not ship.
 
 ## How the system is organized
 
-Four repositories do the work, and an evaluation layer proves it:
-
 | Repo | Role |
 |------|------|
-| **[pi-agent](https://github.com/jewell-labs/pi-agent)** | The agent definition: the shell guard, the decision-hook judging framework, models, and the MCP wiring. Start here. |
-| **[mcp](https://github.com/jewell-labs/mcp)** | The toolkit every agent mounts: files, git, skills, guest_exec. |
-| **[evals](https://github.com/jewell-labs/evals)** | The frozen core eval set and Jev judge. Verifies that agents behave correctly and that models meet our bar. |
-| **[worker](https://github.com/jewell-labs/worker)** | The hosts these agents run on (default: unkernel on the local Apple container). |
+| **[pi-agent](https://github.com/jewell-labs/pi-agent)** | The baseline agent: pi's settings and the script that connects it to the router. Start here. |
+| **[evals](https://github.com/jewell-labs/evals)** | The baseline eval: the one check that the baseline agent can take a prompt, use the LLM and pi's built-in decision support, and do the basics. Its stored results are what extensions are compared against. |
+| **[worker](https://github.com/jewell-labs/worker)** | The hosts agents run on (default: unkernel on the local Apple container). |
 
-## The core idea
-
-An agent reads work, a **judge** grades it, **should_change** decides whether
-its target should change, **should_ask** decides whether to ask you first, and
-an **action** updates the system — converging to a **proper stop**. One task in,
-a bounded set of system improvements out.
-
-See [pi-agent](https://github.com/jewell-labs/pi-agent) for the working loop.
+The earlier layers we built (a shell guard, background decision hooks, a model failover,
+an MCP toolkit, an 85-claim system eval) are preserved at the tag
+`pre-baseline-2026-12-04`. Each can return by being measured against the baseline.
