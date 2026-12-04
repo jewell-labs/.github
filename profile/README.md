@@ -18,10 +18,7 @@ Every unit of work is three things: a disposable **OS** (unkernel), an **agent**
 and edits the ref, calls the Jewell Labs toolkit over MCP, and ends every step in
 a commit, so the branch is the state and any agent can pick it up.
 
-Measured, not claimed: a guest boots, runs and is discarded in ~300 ms and cannot
-change the ref it inspects; judging costs an agent 0.03 ms; a real agent finished
-a task on a git ref in 15 s with both shell routes refused. The checks are in
-[evals](https://github.com/jewell-labs/evals) (`node system/run.mjs --live`).
+Measured, not claimed. Every extension we add to base pi and unkernel has a table of reasons, each an A/B against a base of plain pi, raw unkernel and a local model, and each backed by a passing eval: **82 claims across 11 extensions**. On base, a shell command, a read of a file outside the work tree, a planted symlink and a credential write all go through; with the guard each is refused. A guest boots, runs and is discarded in 185 ms. Judging never makes an agent wait: agent blocked 0.15 ms + 0.01 ms while 3778 ms of judging ran behind it. The checks are in [evals](https://github.com/jewell-labs/evals) (`node system/run.mjs`).
 
 ## How the system is organized
 
