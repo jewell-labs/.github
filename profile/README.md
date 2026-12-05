@@ -23,9 +23,3 @@ The company uses its system to build products that look and work beautifully, wi
 - Support, development, and self-evolution are built into every product.
 - The system changes itself, and the next task can use that change.
 - Every task is scored against the current mission, goals, and rules.
-
-## The system
-
-![The system](system.svg)
-
-A person or an agent on the mesh starts a pi run. The run acts in unkernel. When scoring is on, the chat and decision models score it. Both paths meet at Jewell Labs MCP, which keeps the page.
