@@ -6,7 +6,7 @@
   <img src="logo.png" alt="Jewell Labs" width="220">
 </p>
 
-Jewell Labs is Tyler Jewell's practice for building software with agents in the loop.
+The system builds itself.
 
 ## Mission
 
