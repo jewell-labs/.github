@@ -8,9 +8,13 @@
 
 The system builds itself.
 
+## Purpose
+
+Products that look and work beautifully, and keep evolving.
+
 ## Mission
 
-The admin has the tools in Jewell Labs MCP, and with them the system builds itself.
+The company uses its system to build products that look and work beautifully, with agents built in for support, development, and self-evolution.
 
 ## Goals
 
