@@ -10,7 +10,7 @@ The system builds itself.
 
 ## Mission
 
-A person and an agent share one team, one network, and one site. A prepared prompt and a request from a person are the same kind of work.
+The admin has the tools in Jewell Labs MCP, and with them the system builds itself.
 
 ## Goals
 
