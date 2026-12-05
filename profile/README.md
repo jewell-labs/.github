@@ -26,19 +26,6 @@ The company uses its system to build products that look and work beautifully, wi
 
 ## The system
 
-```mermaid
-flowchart TB
-  subgraph mesh [Mesh]
-    person([Person])
-    agent([Agent])
-  end
-  person --> run[pi run]
-  agent --> run
-  run --> guest[unkernel]
-  run --> models[Chat and decision]
-  guest -->|acts| mcp[Jewell Labs MCP]
-  models -->|scores, when on| mcp
-  mcp --> page[Page on jewell-labs.com]
-```
+![The system](system.svg)
 
 A person or an agent on the mesh starts a pi run. The run acts in unkernel. When scoring is on, the chat and decision models score it. Both paths meet at Jewell Labs MCP, which keeps the page.
