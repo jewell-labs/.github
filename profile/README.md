@@ -24,10 +24,6 @@ The company uses its system to build products that look and work beautifully, wi
 - The system changes itself, and the next task can use that change.
 - Every task is scored against the current mission, goals, and rules.
 
-## Vision
-
-Jewell Labs is a small team at the machines. Someone joins with their email. An agent joins as itself. Both start from a device already on the mesh, and either can reach the other after sleep and reboot. The work is a pi run. It acts in the guest, calls Jewell Labs MCP, and lands on a page. One admin holds the account. Mail for the domain keeps arriving. The site is the record of the work.
-
 ## The system
 
 ```mermaid
