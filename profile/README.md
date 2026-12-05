@@ -19,12 +19,10 @@ The company uses its system to build products that look and work beautifully, wi
 ## Goals
 
 - Every agent and every human has its own identity, managed by the admin.
-- [jewell-labs.com](https://jewell-labs.com) is the product. An app is a group of pages. Each page is one durable agent.
-- Jewell Labs MCP is the one tool server. Access decides which tools a caller may use. A person calls as their email. An agent calls as its own service token.
-- A task is a pi run inside unkernel. The guest holds no credential. The model stays on the Studio. A service-token secret stays on the device. The account credential stays in the keychain.
-- When scoring is on, the chat model and a decision model score the finished run, and that score shapes the tools the caller sees next.
-- Enrolled devices reach each other on the mesh. Devices that offer a shell trust one company certificate authority.
-- admin@jewell-labs.com holds the account.
+- Products look and work beautifully.
+- Support, development, and self-evolution are built into every product.
+- The system changes itself, and the next task can use that change.
+- Every task is scored against the current mission, goals, and rules.
 
 ## Vision
 
