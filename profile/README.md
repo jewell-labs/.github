@@ -6,20 +6,41 @@
   <img src="logo.png" alt="Jewell Labs" width="220">
 </p>
 
-The system builds itself.
-
-## Purpose
-
-Products that look and work beautifully, and keep evolving.
+Jewell Labs is Tyler Jewell's practice for building software with agents in the loop.
 
 ## Mission
 
-The company uses its system to build products that look and work beautifully, with agents built in for support, development, and self-evolution.
+A person and an agent share one team, one network, and one site. A prepared prompt and a request from a person are the same kind of work.
 
 ## Goals
 
-- Every agent and every human has its own identity, managed by the admin.
-- Products look and work beautifully.
-- Support, development, and self-evolution are built into every product.
-- The system changes itself, and the next task can use that change.
-- Every task is scored against the current mission, goals, and rules.
+- A few named people. Each person has their own device and their own access. An agent has its own identity.
+- [jewell-labs.com](https://jewell-labs.com) is the product. An app is a group of pages. Each page is one durable agent.
+- Jewell Labs MCP is the one tool server. Access decides which tools a caller may use. A person calls as their email. An agent calls as its own service token.
+- A task is a pi run inside unkernel. The guest holds no credential. The model stays on the Studio. A service-token secret stays on the device. The account credential stays in the keychain.
+- When scoring is on, the chat model and a decision model score the finished run, and that score shapes the tools the caller sees next.
+- Enrolled devices reach each other on the mesh. Devices that offer a shell trust one company certificate authority.
+- admin@jewell-labs.com holds the account.
+
+## Vision
+
+Jewell Labs is a small team at the machines. Someone joins with their email. An agent joins as itself. Both start from a device already on the mesh, and either can reach the other after sleep and reboot. The work is a pi run. It acts in the guest, calls Jewell Labs MCP, and lands on a page. One admin holds the account. Mail for the domain keeps arriving. The site is the record of the work.
+
+## The system
+
+```mermaid
+flowchart TB
+  subgraph mesh [Mesh]
+    person([Person])
+    agent([Agent])
+  end
+  person --> run[pi run]
+  agent --> run
+  run --> guest[unkernel]
+  run --> models[Chat and decision]
+  guest -->|acts| mcp[Jewell Labs MCP]
+  models -->|scores, when on| mcp
+  mcp --> page[Page on jewell-labs.com]
+```
+
+A person or an agent on the mesh starts a pi run. The run acts in unkernel. When scoring is on, the chat and decision models score it. Both paths meet at Jewell Labs MCP, which keeps the page.
